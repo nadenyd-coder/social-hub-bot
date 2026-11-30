@@ -9,12 +9,12 @@ on:
 
 concurrency:
   group: social-hub-bot
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
 
     steps:
       - name: Download bot files
@@ -34,4 +34,9 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
-          python bot.py
+          while true; do
+            echo "Starting Social Hub Bot..."
+            python -u bot.py
+            echo "Bot stopped. Restarting in 10 seconds..."
+            sleep 10
+          done
